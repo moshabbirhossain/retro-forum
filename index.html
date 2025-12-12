@@ -1,11 +1,216 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hossain Retro Forum</title>
-</head>
-<body>
-    <h1>Hossain Retro Forum</h1>
-</body>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="./public/output.css" />
+
+        <title>Retro Forum</title>
+
+        <!-- font-awesome cdnjs link -->
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+            integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+            crossorigin="anonymous"
+            referrerpolicy="no-referrer"
+        />
+    </head>
+    <body>
+        <header class="lg:px-0">
+            <div class="navbar bg-base-100 shadow-sm">
+                <div class="navbar-start">
+                    <div class="dropdown">
+                        <div
+                            tabindex="0"
+                            role="button"
+                            class="btn btn-ghost lg:hidden"
+                        >
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                class="h-5 w-5"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                            >
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M4 6h16M4 12h8m-8 6h16"
+                                />
+                            </svg>
+                        </div>
+                        <ul
+                            tabindex="-1"
+                            class="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
+                        >
+                            <li><a>Home</a></li>
+                            <li><a>About</a></li>
+                            <li><a>Services</a></li>
+                        </ul>
+                    </div>
+                    <a class="btn btn-ghost text-xl"
+                        ><img src="./images/logo.png" alt=""
+                    /></a>
+                </div>
+                <div class="navbar-center hidden lg:flex">
+                    <ul class="menu menu-horizontal px-1">
+                        <li><a>Home</a></li>
+                        <li><a>About</a></li>
+                        <li><a>Services</a></li>
+                    </ul>
+                </div>
+                <div class="navbar-end">
+                    <a class="btn">Sign In</a>
+                </div>
+            </div>
+        </header>
+        <main class="m-4 lg:m-16 mb-0">
+            <!-- hero-section -->
+            <div
+                class="hero-section bg-[#12132d] lg:min-h-screen text-white flex flex-col lg:flex-row items-center gap-16 p-8 lg:p-20 rounded-2xl mt-10"
+            >
+                <div class="lg:w-1/2">
+                    <h1 class="text-4xl font-bold">
+                        Welcome to the ReTro Forum
+                    </h1>
+                    <p class="text-base font-normal py-8">
+                        Share your favorite opinion and win and wp forum coffee
+                        mug!
+                    </p>
+                    <div class="border-2 rounded-full flex justify-between">
+                        <input
+                            type="text"
+                            name=""
+                            id="search-field"
+                            placeholder="Search by category"
+                            class="w-2/3 px-8 outline-0 rounded-full rounded-r-none"
+                        />
+                        <button
+                            id="search-post"
+                            class="btn w-1/3 outline-0 m-2 rounded-full"
+                        >
+                            Search
+                        </button>
+                    </div>
+                </div>
+                <div
+                    class="hero-info bg-white py-10 lg:py-32 lg:w-1/2 rounded-4xl"
+                >
+                    <ul class="text-gray-600 px-20">
+                        <li class="flex justify-between py-2">
+                            Registered Users <span>01</span>
+                        </li>
+                        <li class="flex justify-between py-2">
+                            Forum <span>01</span>
+                        </li>
+                        <li class="flex justify-between py-2">
+                            Topics <span>01</span>
+                        </li>
+                        <li class="flex justify-between py-2">
+                            Replies <span>01</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- discussion-section -->
+            <div class="mt-10">
+                <div class="text-center">
+                    <h1 class="text-3xl font-bold">Let's Discuss</h1>
+                    <p
+                        class="text-base font-normal py-8 max-w-[512px] inline-block"
+                    >
+                        Yes, you can run unit tests and view the results
+                        directly within the app. The integrated testing features
+                        allow for a streamlined .
+                    </p>
+                </div>
+                <div
+                    class="flex flex-col md:flex-row lg:flex-row justify-between items-start gap-6"
+                >
+                    <div
+                        id="all-post"
+                        class="grid grid-cols-1 gap-6 min-w-2/3"
+                    ></div>
+                    <div
+                        class="w-full lg:min-w-1/3 rounded-xl bg-[#f3f3f4] p-10"
+                    >
+                        <div class="flex justify-between items-center pb-6">
+                            <h4 class="text-lg font-medium">Title</h4>
+                            <p class="text-base font-normal">
+                                Mark as read (<span id="mark-as-read">0</span>)
+                            </p>
+                        </div>
+                        <div
+                            id="read-list"
+                            class="grid grid-cols-1 gap-6"
+                        ></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- our-forum-section -->
+            <div
+                class="bg-[#12132d] lg:max-h-[400px] text-white flex flex-col lg:flex-row items-center gap-6 lg:gap-16 p-10 lg:p-20 rounded-2xl mt-10"
+            >
+                <div class="lg:min-w-2/3">
+                    <h1 class="text-4xl font-bold">Join Our Forum</h1>
+                    <p class="text-base font-normal py-8">
+                        Share your favorite opinion and win and wp forum coffee
+                        mug! Yes, you can run unit tests and view the results
+                        directly within the app.
+                    </p>
+                    <button
+                        class="btn lg:w-1/3 outline-0 m-2 rounded-full bg-[#797dfc]"
+                    >
+                        Registered Now
+                    </button>
+                </div>
+                <div class="hero-info py-10 lg:py-32 lg:min-w-1/3 rounded-4xl">
+                    <img
+                        src="./images/joinforum.png"
+                        alt=""
+                        class="max-h-[380px]"
+                    />
+                </div>
+            </div>
+
+            <!-- Latest Post Section -->
+            <div class="mt-10">
+                <div class="text-center">
+                    <h1 class="text-3xl font-bold">Latest Posts</h1>
+                    <p
+                        class="text-base font-normal py-8 max-w-[512px] inline-block"
+                    >
+                        Yes, you can run unit tests and view the results
+                        directly within the app. The integrated testing features
+                        allow for a streamlined .
+                    </p>
+                </div>
+                <div
+                    id="latest-post"
+                    class="grid grid-cols-1 lg:grid-cols-3 gap-6"
+                ></div>
+            </div>
+        </main>
+        <!-- footer section -->
+        <div class="text-center bg-[#f6f6f7] mt-10 px-10 py-16 lg:py-32">
+            <h1 class="text-3xl font-bold">RETRO</h1>
+            <p class="text-base font-normal py-8 max-w-lg inline-block">
+                Contrary to popular belief, Lorem Ipsum is not simply random
+                text. It has roots in a piece of classical Latin literature from
+                45 BC
+            </p>
+            <div></div>
+            <p>&copy2027 All rights reserved</p>
+        </div>
+
+        <!-- axios link -->
+        <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+        <!-- js file link -->
+        <script src="./js/main.js"></script>
+        <script src="./js/latesPost.js"></script>
+    </body>
 </html>
