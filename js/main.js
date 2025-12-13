@@ -7,6 +7,7 @@ async function loadData(inputData) {
     const posts = res.data.posts;
     // console.log(posts);
     displayData(posts);
+    hideLoader();
 }
 
 function displayData(posts) {
@@ -51,11 +52,22 @@ function displayData(posts) {
 }
 
 document.getElementById("search-post").addEventListener("click", () => {
+    showLoader();
     const inputDataElement = document.getElementById("search-field");
     const inputDataText = inputDataElement.value;
     console.log(inputDataText);
     loadData(inputDataText);
 });
+
+function showLoader() {
+    const loaderElement = document.getElementById("loader");
+    loaderElement.classList.remove("hidden");
+}
+
+function hideLoader() {
+    const loaderElement = document.getElementById("loader");
+    loaderElement.classList.add("hidden");
+}
 
 loadData();
 
