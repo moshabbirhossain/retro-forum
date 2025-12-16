@@ -1,18 +1,30 @@
-async function loadData(inputData) {
-    const apiUrl = inputData
-        ? `https://openapi.programming-hero.com/api/retro-forum/posts?category=${inputData}`
-        : `https://openapi.programming-hero.com/api/retro-forum/posts`;
-    const res = await axios.get(apiUrl);
-    // console.log(res.data);
-    const posts = res.data.posts;
-    // console.log(posts);
-    displayData(posts);
-    hideLoader();
+async function loadData(inputData = "") {
+    showLoader();
+    try {
+        const apiUrl = `https://openapi.programming-hero.com/api/retro-forum/posts?category=${inputData}`;
+        // console.log(res.data);
+        const res = await axios.get(apiUrl);
+        const posts = res.data.posts;
+        // console.log(posts);
+        displayData(posts);
+    } catch (error) {
+        console.log(error);
+    } finally {
+        hideLoader();
+    }
 }
 
 function displayData(posts) {
     const allPost = document.getElementById("all-post");
     allPost.innerHTML = "";
+    if (!posts || posts.length === 0) {
+        allPost.innerHTML = `
+            <p class="text-center text-red-500 font-semibold">
+                No post found
+            </p>
+        `;
+        return;
+    }
     for (const post of posts) {
         const div = document.createElement("div");
         div.classList =
@@ -52,10 +64,10 @@ function displayData(posts) {
 }
 
 document.getElementById("search-post").addEventListener("click", () => {
-    showLoader();
     const inputDataElement = document.getElementById("search-field");
     const inputDataText = inputDataElement.value;
-    console.log(inputDataText);
+    // console.log(inputDataText);
+    inputDataElement.value = "";
     loadData(inputDataText);
 });
 
